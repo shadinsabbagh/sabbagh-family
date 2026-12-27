@@ -1,15 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sabbagh family</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(fonts/latin.woff2) format("woff2")}
+<script>window.MODE=(()=>{const K='sabbagh-mode',r=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)');let own=null;try{own=localStorage.getItem(K)}catch(e){}
+const now=()=>own||(m.matches?'dark':'light'),set=()=>{r.dataset.mode=now();let t=document.querySelector('meta[name=theme-color]');if(!t){t=document.createElement('meta');t.name='theme-color';document.head.append(t)}t.content=now()==='dark'?'#1e1c1a':'#eeebe4'};
+set();return{now,set,flip(){own=now()==='dark'?'light':'dark';try{localStorage.setItem(K,own)}catch(e){}set()}}})();</script><style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(fonts/latin.woff2) format("woff2")}
 :root{--b:#eeebe4;--c:#fbfaf7;--i:#2f2c28;--s:#5d574e;--e:#9c3316;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--b:#1e1c1a;--c:#2a2724;--i:#f1eee8;--s:#cbc4b9;--e:#f0a488;color-scheme:dark}}
+:root[data-mode=dark]{--b:#1e1c1a;--c:#2a2724;--i:#f1eee8;--s:#cbc4b9;--e:#f0a488;color-scheme:dark}
+.md{position:fixed;top:calc(16px + env(safe-area-inset-top));right:18px;border:0;background:var(--c);color:var(--i);padding:0 18px;min-height:48px}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--b);color:var(--i);font:400 1.125rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
 form{width:100%;max-width:23rem}h1{font-size:2.2rem;line-height:1.2;font-weight:300;letter-spacing:-.02em;margin:0 0 8px}h1 b{font-weight:500}p{margin:0 0 22px;color:var(--s)}
 label{font-weight:500;display:block;margin-bottom:8px}input[type=password],input[type=text]{width:100%;min-height:58px;border:1.5px solid var(--s);border-radius:18px;background:var(--c);color:inherit;padding:12px 16px;font:inherit}
 button{font:inherit;min-height:56px;border-radius:99px;cursor:pointer}.go{width:100%;border:0;margin-top:18px;background:var(--i);color:var(--b);font-weight:500}.sh{border:0;background:none;color:var(--i);text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:0 4px}
 .k{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:400;margin:4px 0 0}.k input{width:24px;height:24px;flex:none}#m{color:var(--e);font-weight:500;margin:14px 0 0;min-height:1.6em}:focus-visible{outline:3px solid #3f7fae;outline-offset:3px}</style></head><body>
-<form id="f"><h1>The <b>Sabbagh</b> family</h1><p>This is a private family website.</p>
+<button type="button" class="md" id="md"></button><form id="f"><h1>The <b>Sabbagh</b> family</h1><p>This is a private family website.</p>
 <label for="p">Family password</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <button type="button" class="sh" id="s">Show password</button>
 <label class="k"><input type="checkbox" id="r" checked> Remember me on this phone</label>
@@ -25,6 +28,7 @@ async function open(raw){const b=new Uint8Array(await load()),k=await crypto.sub
  window.FAMILY={data:JSON.parse(T.decode(part('data'))),f};window.SITE_LOCK=()=>{store.del();location.reload()};
  const h=T.decode(part('page'));document.open();document.write(h);document.close()}
 q('s').onclick=()=>{const p=q('p'),h=p.type==='password';p.type=h?'text':'password';q('s').textContent=h?'Hide password':'Show password'};
+const word=()=>q('md').textContent=MODE.now()==='dark'?'Light mode':'Dark mode';word();q('md').onclick=()=>{MODE.flip();word()};
 const busy=(b,t)=>{q('g').disabled=b;q('g').textContent=b?'Opening…':'Open';q('m').textContent=t||''};
 const say=e=>e.message==='net'?'The site could not load. Check your connection and try again.':'That password did not work. Check the spelling and try again.';
 q('f').onsubmit=async e=>{e.preventDefault();busy(true);try{const raw=await derive(q('p').value);await load();const keep=q('r').checked;await open(raw);if(keep)store.set({s:SALT,k:btoa(String.fromCharCode(...raw))})}catch(x){busy(false,say(x))}};
